@@ -71,7 +71,7 @@ Choose by the defect, then by your stack. These are tool capabilities checked ag
 
 | Concrete failure | Static check to consider | What a pass leaves unanswered |
 | --- | --- | --- |
-| A request value is joined into SQL, changing the query's meaning. | [CodeQL's SQL-injection query](https://codeql.github.com/codeql-query-help/python/py-sql-injection/); [Ruff S608](https://docs.astral.sh/ruff/rules/hardcoded-sql-expression/) for suspicious string construction. | CodeQL needs recognised data sources and database calls. A string-pattern rule alone does not trace the full data flow. |
+| A request value is joined into SQL, changing the query's meaning. | [CodeQL's SQL-injection query](https://codeql.github.com/codeql-query-help/python/py-sql-injection/); [Ruff S608](https://docs.astral.sh/ruff/rules/suspicious-sql-string-construction/) for suspicious string construction. | CodeQL needs recognised data sources and database calls. A string-pattern rule alone does not trace the full data flow. |
 | `shop.domain` imports `shop.http`, against the agreed dependency direction. | [Import Linter forbidden contracts](https://import-linter.readthedocs.io/en/latest/contract_types/forbidden/). | Declare the boundary first. A clean import graph cannot tell you whether the boundary was sensible. |
 | `cp $source "$dest"` splits `annual report.txt` into two arguments. | [ShellCheck SC2086](https://www.shellcheck.net/wiki/SC2086). | Quoting fixes splitting; still test the intended source, destination and error path. |
 | Terraform allows SSH from `0.0.0.0/0`. | [Checkov's CKV_AWS_24 policy](https://www.checkov.io/5.Policy%20Index/terraform.html). | Check the actual deployed network too. A scan covers the supplied configuration or plan. |
@@ -83,7 +83,7 @@ Choose by the defect, then by your stack. These are tool capabilities checked ag
 | The API promises integer `id` but returns `"42"`. | [Schemathesis response-schema checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/), against a disposable test service. | Only exercised operations and declared constraints are checked. Generated requests can write data. A valid integer can still be the wrong customer's ID. |
 | A test still passes when `age > 18` changes to `age >= 18`. | [Stryker mutation testing](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/) for JS/TS, C# or Scala changes the implementation and reruns tests. | Test age 18 against the actual requirement. Some mutations are equivalent; a score is not correctness. |
 | A sort uses `sorted(set(values))` and loses duplicates. | [Hypothesis](https://hypothesis.readthedocs.io/en/latest/quickstart.html) generates Python inputs for properties you write. | Check both retained values and order. A weak property can accept the wrong function. |
-| An icon button has no accessible name. | [axe-core's button-name rule](https://dequeuniversity.com/rules/axe/4.12/button-name?application=playwright), after rendering the relevant state. | A present name can still be unhelpful. Test keyboard navigation and the real task with people too. |
+| An icon button has no accessible name. | [axe-core's button-name rule](https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright), after rendering the relevant state. | A present name can still be unhelpful. Test keyboard navigation and the real task with people too. |
 | Native code reads freed memory, or threads write shared data without synchronisation. | [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html) and [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), in separate instrumented test builds. | Run the faulty paths; compilation alone checks nothing at runtime. A data-race detector does not catch every concurrency bug. |
 | A lookup scans the whole dataset for each item; answers stay correct but slow down. | [pytest-benchmark baseline comparisons](https://pytest-benchmark.readthedocs.io/en/latest/comparing.html) for Python. | Fix the workload and environment; measure noise before choosing a failure threshold. A microbenchmark does not measure the whole service. |
 
@@ -347,9 +347,9 @@ One cause of flakiness, reproduced. It does not give a rate for your suite.
 
 GitHub Copilot CLI behaviour: a post-edit check is a `postToolUse` hook, and a stop check is an `agentStop` hook, which can block and force another turn. Repository hooks live in `.github/hooks/*.json`. Claude Code differs in names and exit codes: its hook blocks when it exits 2.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-configuration. Quoted line: "The main agent finishes a turn." (the `agentStop` event, whose output "can block and force continuation"). GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "The main agent finishes a turn." (the `agentStop` event, whose output "can block and force continuation"). GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/hooks. Quoted line: "For Copilot CLI and Copilot cloud agent, you can define repository hooks in `.github/hooks/*.json`." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/customizations/hooks. Quoted line: "For Copilot CLI and Copilot cloud agent, you can define repository hooks in `.github/hooks/*.json`." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Put the fastest checks earliest and the complete required checks before merge. Inspect the CI result for the exact revision: a skipped job, missing matrix entry or successful wrapper around a failed command supplies no pass for the missing check.
 
@@ -376,6 +376,6 @@ A review that blocks on every finding teaches people to bypass the review. Sort 
 
 Create the complete `check` command and document the quicker local subset. Wire appropriate checks to a pre-commit hook and to your CI workflow. Add one line to your instruction file: "Run `make check` before declaring any task done."
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/hooks. Quoted line: "Blocking error: your hook exits 2." Claude Code on that date: 2.1.316. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/hooks. Quoted line: "Blocking error: your hook exits 2." Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
 **Next:** [Independent review](../independent-review/)

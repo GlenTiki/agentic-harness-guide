@@ -34,9 +34,9 @@ The kit can add a `memory/` folder with note rules and an empty index. Two optio
 
 The kit always writes `AGENTS.md` with your commands and the working rules. GitHub Copilot CLI and Codex read `AGENTS.md` as it is. For Claude Code, which I use, the kit adds a `CLAUDE.md` that imports `AGENTS.md`, so every tool reads one file. An optional roles section makes you the product manager and the agent the lead developer, and says which choices the agent brings to you. [You are the product manager](../../method/product-manager-and-team-lead/) explains that split.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/add-custom-instructions. Quoted line: "`AGENTS.md` | Agent instructions, discovered in the standard locations." The same page says Copilot CLI also reads `CLAUDE.md` and "removes duplicate copies of identical user-level `copilot-instructions.md`, repository-wide, and agent instructions". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions. Quoted line: "`AGENTS.md` | Agent instructions, discovered in the standard locations." The same page says Copilot CLI also reads `CLAUDE.md` and "removes duplicate copies of identical user-level `copilot-instructions.md`, repository-wide, and agent instructions". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-18: https://code.claude.com/docs/en/memory.md. Quoted line: "When Claude isn't reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it." Claude Code on that date: 2.1.326. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/memory.md. Quoted line: "When Claude isn't reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it." Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
 ### Methods
 
@@ -46,13 +46,13 @@ The working rules ask for a failing test first, strict types with static analysi
 
 The hooks are a menu, and nothing is selected at the start. Guardrail hooks block: one stops destructive git commands, and one sends the agent back while the tests fail. Reinforcement hooks only add a reminder: after a lint run, after many file changes with no test run, or before a large push. Every hook runs on Claude Code. On GitHub Copilot CLI, the kit registers only the destructive git guard, in `.github/hooks/starter-kit.json`. Its registration uses the event name `PreToolUse`, so Copilot sends the same input shape as Claude Code and denies the call on exit code 2. The other hooks need a different output on Copilot, so they stay Claude Code only. [A rule in a hook is harder to forget](../hooks/) explains what a hook can and cannot enforce.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Payloads for PascalCase `PreToolUse` report `tool_name` as the Claude tool name (for example, `Bash`, not `bash`)." The same page says "For `permissionRequest` and `preToolUse`, exit `2` is treated as a deny". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Payloads for PascalCase `PreToolUse` report `tool_name` as the Claude tool name (for example, `Bash`, not `bash`)." The same page says "For `permissionRequest` and `preToolUse`, exit `2` is treated as a deny". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 ### Skills
 
 A [skill](../../glossary/#skill) is a reusable procedure the agent loads when it needs it. The kit ships one, the prompt refiner. It writes the skill to `.github/skills` for GitHub Copilot CLI and to `.claude/skills` for Claude Code. For the other kinds on the list, the agent names the kind and you choose a public or vendor skill. [Agent skills and SKILL.md](../../shelf/delegation/skills/) explains how skills load.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills. Quoted line: "Project skills, stored in your repository (`.github/skills`, `.claude/skills`, or `.agents/skills`)". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/customizations/agent-skills. Quoted line: "Project skills, stored in your repository (`.github/skills`, `.claude/skills`, or `.agents/skills`)". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 ## End-to-end flow
 

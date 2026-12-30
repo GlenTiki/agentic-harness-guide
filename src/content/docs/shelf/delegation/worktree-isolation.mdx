@@ -30,13 +30,13 @@ git worktree add ../repo-feature-b -b agent/feature-b main
 
 **2. Let the harness do it if it can.** Some agents create the worktree for you. GitHub Copilot CLI behaviour: `copilot --worktree` starts a session in a new or reused worktree, under `<repo>.worktrees/` by default. In a session, `/worktree` creates a worktree and switches to it, and `/new worktree` starts an empty session in a new worktree.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "Create or reuse an isolated Git worktree under `<repo>.worktrees/` by default and start the session inside it." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "Create or reuse an isolated Git worktree under `<repo>.worktrees/` by default and start the session inside it." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: a sub-agent with `isolation: worktree` in its frontmatter runs in a temporary worktree. The worktree is cleaned up automatically if the agent makes no changes. When it does make changes, you get the branch and path back to review.
 
 **3. Know where the worktree branches from.** Harnesses differ, so check yours. GitHub Copilot CLI behaviour: by default the worktree branches off the current checkout (`HEAD`). Set the `worktreeBaseRef` setting to `"defaultBranch"` to branch off the remote default branch instead.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "By default, branches off the current checkout (`HEAD`); set the `worktreeBaseRef` setting to `"defaultBranch"` to branch off the remote default branch instead." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "By default, branches off the current checkout (`HEAD`); set the `worktreeBaseRef` setting to `"defaultBranch"` to branch off the remote default branch instead." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: by default its worktree branches from your default branch, not from the parent session's current `HEAD`. If the lead agent is on an unmerged feature branch, the isolated agent does not see that work. Merge first, or set `worktree.baseRef` to `"head"` in settings.
 
@@ -443,6 +443,6 @@ The inner repository can have its own worktree. If its access rules permit it an
 
 Before the next parallel task, create two worktrees by hand, point one agent at each, and merge both back. You will see the base-branch behaviour first-hand.
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/sub-agents. Quoted line: "Set to `worktree` to run the subagent in a temporary git worktree, giving it an isolated copy of the repository branched by default from your default branch rather than the parent session's `HEAD`." Claude Code on that date: 2.1.316. The docs page states no version of its own. The `worktree.baseRef` setting is from https://code.claude.com/docs/en/worktrees, fetched on the same date.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/sub-agents. Quoted line: "Set to `worktree` to run the subagent in a temporary git worktree, giving it an isolated copy of the repository. By default, the copy branches from your default branch rather than the parent session's `HEAD`." Claude Code on that date: 2.1.333. The docs page states no version of its own. The `worktree.baseRef` setting is from https://code.claude.com/docs/en/worktrees, fetched on the same date.</p>
 
 **Next:** [Agent skills and SKILL.md](../skills/)

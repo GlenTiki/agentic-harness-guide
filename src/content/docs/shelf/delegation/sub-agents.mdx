@@ -36,7 +36,7 @@ Stop: when every file in scope is read. List any file you could not read.
 
 **4. Restrict tools per agent.** A sub-agent should get only the tools its job needs. A reviewer needs to read and search, and nothing that edits. GitHub Copilot CLI behaviour: the model can hand a task to a subagent process that runs a custom agent. A custom agent is a markdown file, called an agent profile, in `.github/agents` (repository) or `~/.copilot/agents` (user). Only `description` is required. The `tools` field lists the tools the agent can use, and a missing `tools` field means all tools. `model` picks the model.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli. Quoted line: "The AI model being used by the CLI can choose to delegate a task to a subsidiary subagent process, that operates using a custom agent with specific expertise, if it judges that this would result in the work being completed more effectively." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview. Quoted line: "The AI model being used by the CLI can choose to delegate a task to a subsidiary subagent process, that operates using a custom agent with specific expertise, if it judges that this would result in the work being completed more effectively." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 ```markdown
 ---
@@ -47,15 +47,15 @@ tools: ["read", "search"]
 You are a reviewer. Report defects as file:line, symptom, severity. Do not edit files.
 ```
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/custom-agents-configuration. Quoted line: "List of tool names the custom agent can use. Supports both a comma separated string and yaml string array. If unset, defaults to all tools." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/custom-agents-configuration. Quoted line: "List of tool names the custom agent can use. Supports both a comma separated string and yaml string array. If unset, defaults to all tools." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 **5. Decide on nesting.** Prefer one layer. Each extra layer hides work from the lead agent and multiplies cost. If a sub-agent finds more work, have it return the finding and let the lead agent start the next one. GitHub Copilot CLI behaviour: a subagent can spawn nested subagents of its own. To stop one custom agent from spawning, list its tools and leave out the `agent` alias, which "Allows a different custom agent to be invoked to accomplish a task."
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "Subagents that spawn their own nested subagents appear as an indented tree". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own. The `agent` alias text comes from the custom agents configuration page above, fetched on the same date.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "Subagents that spawn their own nested subagents appear as an indented tree". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The `agent` alias text comes from the custom agents configuration page above, fetched on the same date.</p>
 
 **Where Claude Code differs.** A sub-agent lives in `.claude/agents/` or `~/.claude/agents/`, needs `name` and `description`, and takes `tools` (allowlist) and `disallowedTools` (denylist), with tool names such as `Read`, `Grep` and `Glob`. By default it can nest up to three layers. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` turns nesting off, from v2.1.219. To stop one sub-agent, leave `Agent` out of its `tools`.
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/sub-agents. Quoted line: "By default, a subagent can spawn subagents of its own, up to three layers below the main conversation." Claude Code on that date: 2.1.316. The docs page states no version of its own. The version history of the nesting default comes from https://code.claude.com/docs/en/env-vars and the Claude Code changelog (entries 2.1.172, 2.1.217 and 2.1.219), fetched on the same date.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/sub-agents. Quoted line: "By default, a subagent can spawn subagents of its own, up to three layers below the main conversation." Claude Code on that date: 2.1.333. The docs page states no version of its own. The version history of the nesting default comes from https://code.claude.com/docs/en/env-vars and the Claude Code changelog (entries 2.1.172, 2.1.217 and 2.1.219), fetched on the same date.</p>
 
 **6. Record outcomes in the ledger.** The lead agent writes what each sub-agent found, and what failed, to the [ledger](../../context/context-management/). Do not rely on the sub-agent's transcript.
 

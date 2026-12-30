@@ -61,7 +61,7 @@ Example, do not run:
 }
 ```
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-configuration. Quoted line: "Configure the event name in PascalCase (for example, `SessionStart`). Fields use snake_case to match the VS Code Copilot extension format." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own. The same page shows the `PreToolUse` payload without a tool-call id, and says: "Command `preToolUse` hooks are fail-closed on errors".</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Configure the event name in PascalCase (for example, `SessionStart`). Fields use snake_case to match the VS Code Copilot extension format." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The same page shows the `PreToolUse` payload without a tool-call id, and says: "Command `preToolUse` hooks are fail-closed on errors".</p>
 
 Claude Code differs: save the script as `.claude/hooks/log-action.sh` and register it on both events with `bash "${CLAUDE_PROJECT_DIR}/.claude/hooks/log-action.sh" pre` and the same command with `post`, escaping the inner quotes as `\"` in `settings.json`. Check the path first with `test -f`, because a missing script exits 127 and the hook then logs nothing. [Hooks](../../control/hooks/) covers the error notice this leaves in the transcript.
 
@@ -142,8 +142,8 @@ Parallel tool calls can race on the counter file, so treat a repeated number as 
 
 Add the action-log hook above on both events. Perform one edit and one command. Check that four lines appear, two `pre` and two `post`.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-configuration. Quoted line: "A subagent is spawned (before it runs)." (the `subagentStart` event). GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "A subagent is spawned (before it runs)." (the `subagentStart` event). GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/hooks. Quoted line: "tool events (`PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`)". Claude Code on that date: 2.1.316. The docs page states no version of its own. Transcript retention periods vary by tool and version, so this page names no figure. Check your tool's documentation.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/hooks. Quoted line: "After a tool call fails", from the event table row for `PostToolUseFailure`. Claude Code on that date: 2.1.333. The docs page states no version of its own. Transcript retention periods vary by tool and version, so this page names no figure. Check your tool's documentation.</p>
 
 **Next:** [Cost and resource discipline](../cost-and-resources/)

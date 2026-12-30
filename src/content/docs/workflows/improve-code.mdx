@@ -221,7 +221,7 @@ I wrote this review, so it shows what a useful review of this diff looks like. I
 
 Sam checks finding 3 rather than trusting it. On Python 3.13, `sum([0.1] * 10)` gives `1.0` and the old loop gives `0.9999999999999999`.
 
-<p class="verified">Docs page fetched on 2026-10-24: https://docs.python.org/3/whatsnew/3.12.html. Quoted line: "sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats or mixed ints and floats." Claude Code on that date: 2.1.310. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-10-24: https://docs.python.org/3/whatsnew/3.12.html. Quoted line: "sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats or mixed ints and floats." The page covers Python 3.12.</p>
 
 Finding 3 is true. The spec pins Python 3.11, so it does not block this change. It goes on a list for Mina's developer: money held as floats is a separate job, and the fix there is `Decimal` (Python's exact decimal type) or whole cents. Sam accepts finding 2, because both callers pass well-formed tuples.
 

@@ -40,7 +40,7 @@ A single chat with one assistant is a single process. Once you run helpers in pa
 
 Some agents ship a loop of this kind. Not checked against current docs: whether GitHub Copilot CLI has a command that loops until a stated condition holds. Claude Code differs: its `/goal` command is one such loop. It keeps the agent working across turns until a condition holds or the goal clears.
 
-<p class="verified">Docs page fetched on 2026-11-18: https://code.claude.com/docs/en/commands. Quoted line: "Claude keeps working across turns until the condition is met or the goal clears for another reason." Claude Code on that date: 2.1.326. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/commands. Quoted line: "Claude keeps working across turns until the condition is met or the goal clears for another reason." Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
 ## Design and boundaries
 
