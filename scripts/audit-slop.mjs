@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_SCOPE, auditText, formatReport, inScope, loadRules, proseLines } from './lib/voice-rules.mjs';
+import { DEFAULT_SCOPE, auditText, formatReport, formatSummary, inScope, loadRules, proseLines } from './lib/voice-rules.mjs';
 
 const CONTENT_DIR = 'src/content';
 const DOCS_DIR = 'src/content/docs';
@@ -17,6 +17,8 @@ function walk(dir) {
 }
 
 // A structural check, not a voice rule: it counts list items, so it stays in code.
+const BOLD_FIRST_LIST = { id: 'bold-first-list', severity: 'block' };
+
 function boldFirstListFindings(text, file) {
   let boldFirstCount = 0;
   let consecutiveListCount = 0;
@@ -38,9 +40,10 @@ function boldFirstListFindings(text, file) {
     file,
     line: 1,
     match: `${boldFirstCount} bold-first bullets`,
+    id: BOLD_FIRST_LIST.id,
     trope: "Excessive bold-first listicle formatting (5+ items starting with '**Term**: ')",
     category: 'Formatting Tells',
-    severity: 'block',
+    severity: BOLD_FIRST_LIST.severity,
     context: `Found ${boldFirstCount} consecutive bold-first items`,
   }];
 }
@@ -53,7 +56,13 @@ function checkFile(file) {
 
 const scopes = [...DEFAULT_SCOPE, ...rules.flatMap((rule) => rule.scope ?? [])];
 const pages = walk(CONTENT_DIR).filter((file) => inScope(file, scopes));
-const report = formatReport(pages.flatMap(checkFile), { pages: pages.length, rules: rules.length });
+const findings = pages.flatMap(checkFile);
+const report = formatReport(findings, { pages: pages.length, rules: rules.length });
+
+if (process.argv.includes('--summary')) {
+  for (const line of formatSummary(findings, [...rules, BOLD_FIRST_LIST])) console.log(line);
+  process.exit(report.code);
+}
 
 for (const line of report.err) console.error(line);
 for (const line of report.out) console.log(line);

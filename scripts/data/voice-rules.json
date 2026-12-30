@@ -310,6 +310,189 @@
       "flags": "i",
       "severity": "block",
       "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "x-not-y",
+      "category": "Negative Parallelism",
+      "description": "Corrective contrast 'X, not Y' (precision ~85%)",
+      "pattern": ",\\s+not\\s+(?!only\\b|just\\b|even\\b|yet\\b|always\\b|all\\b|every\\b|necessarily\\b|least\\b|sure\\b|because\\b|if\\b|when\\b|(?:an? )?measur)[^,;:.!?]{1,60}[.;:!?)]",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "Unknown milk is a question, not zero stock.",
+        "good": "If the milk count is unknown, ask Sam; do not record it as zero."
+      },
+      "addedFrom": "review round 02 candidate (v01)"
+    },
+    {
+      "id": "generic-maxim",
+      "category": "Maxims and Slogans",
+      "description": "Generic maxim 'A X is (not) a Y.' (precision ~80%)",
+      "pattern": "(?:^|[.!?]\\s+)\\*{0,2}(?:A|An) [a-z][\\w'-]*(?: [\\w'-]+){0,6} (?:is|are)(?: not| still| only| just| yet)? (?:(?:a|an|the) )?[\\w'-]+(?: [\\w'-]+){0,3}[.!]\\*{0,2}(?:\\s|$)",
+      "flags": "",
+      "severity": "warn",
+      "allow": { "files": ["src/content/docs/**/*glossary*"] },
+      "examples": {
+        "bad": "**A rule you ask for is not a rule that is enforced.**",
+        "good": "Asking the assistant to follow a rule does not make it follow the rule; a hook or a permission setting does."
+      },
+      "addedFrom": "review round 02 candidate (v02)"
+    },
+    {
+      "id": "shows-disclaimer",
+      "category": "Formulaic Acknowledgment",
+      "description": "Disclaimer formula 'It shows X. It does not show Y.' (precision ~95%)",
+      "pattern": "(?:^|[.!?;]\\s+)(?:It|This|That|The example|The run|The result) (?:shows|does not show|proves|does not prove)\\b",
+      "flags": "",
+      "severity": "warn",
+      "examples": {
+        "bad": "It shows that the flag can go red on a repeated month; it does not show that the flag catches every kind of error.",
+        "good": "The flag went red on the repeated month. This example tests no other kind of error."
+      },
+      "addedFrom": "review round 02 candidate (v03)"
+    },
+    {
+      "id": "bold-label-bullet",
+      "category": "Formatting Tells",
+      "description": "Bold-label list item '- **Label.** text' (precision ~75%)",
+      "pattern": "^\\s*(?:[-*+]|\\d+[.)])\\s+\\*\\*[^*]+\\.\\*\\*",
+      "flags": "",
+      "severity": "warn",
+      "examples": {
+        "bad": "- **Read versus write.** A read tool looks. A write tool makes a change: it sends, edits, books or deletes.",
+        "good": "- A read tool only looks. A write tool changes something: it sends, edits, books or deletes."
+      },
+      "addedFrom": "review round 02 candidate (v04)"
+    },
+    {
+      "id": "repeated-article-triad",
+      "category": "Rhythm",
+      "description": "Triad with a repeated article 'the A, the B and the C' (precision ~80%)",
+      "pattern": "(?<!,\\s)\\b(the|a|an|its|your|their|one|each|no|more|every) [\\w'-]+(?: [\\w'-]+)?, \\1 [\\w'-]+(?: [\\w'-]+)?,? and \\1 [\\w'-]+",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "My own code keeps the memory, the preferences and the checks.",
+        "good": "My own code stores memory and preferences, and runs the checks."
+      },
+      "addedFrom": "review round 02 candidate (v06)"
+    },
+    {
+      "id": "so-safety-tail",
+      "category": "Rhythm",
+      "description": "Consequence tail ', so nothing / a X cannot / the X stays' (precision ~80%)",
+      "pattern": ", so (?:nothing|no(?:body| one)?\\b|(?:the|a|an|one|every|each) [\\w'-]+(?: [\\w'-]+){0,3} (?:cannot|can't|never|stays|shows itself|is never))",
+      "flags": "",
+      "severity": "warn",
+      "examples": {
+        "bad": "Every idea comes back in later levels, so nothing is learned once and dropped.",
+        "good": "Later levels reuse every idea from earlier ones."
+      },
+      "addedFrom": "review round 02 candidate (v08)"
+    },
+    {
+      "id": "recycled-slogan",
+      "category": "Maxims and Slogans",
+      "description": "House slogan repeated across pages (precision ~100%)",
+      "pattern": "\\b(?:Hope is not an engineering principle|Your time is your product|Think big, act small|calculated risk|is decoration|(?:moved|changed) the ruler|own homework|reads what they meant)\\b",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "**Hope is not an engineering principle. A green badge needs a definition too.**",
+        "good": "Write down what a green badge is meant to prove before you treat it as a gate."
+      },
+      "addedFrom": "review round 02 candidate (v09)"
+    },
+    {
+      "id": "evidence-tag",
+      "category": "Formulaic Acknowledgment",
+      "description": "Ritual evidence tag such as 'Principle, not measured' (precision ~95%)",
+      "pattern": "\\bPrinciple, not measured\\b|\\bnot (?:a )?measured (?:result|results|gain)\\b|\\bnot (?:a )?measurements?\\b|\\bMy view, not measured\\b|\\bideas, not results\\b|\\b(?:That|This) is a (?:design )?principle\\b|\\bAs a principle\\b|\\bReasoned[.:,]|\\bI have not measured\\b|\\bhonest status\\b|\\bsays honestly\\b|\\bBe honest about\\b",
+      "flags": "",
+      "severity": "warn",
+      "examples": {
+        "bad": "Without it, an assistant may tidy your paragraph and remove what made it yours. Principle, not measured.",
+        "good": "Without it, an assistant may tidy your paragraph and remove what made it yours; the guide has not measured how often that happens."
+      },
+      "addedFrom": "review round 02 candidate (v10)"
+    },
+    {
+      "id": "counted-announcement",
+      "category": "Signposting",
+      "description": "Counted announcement or signpost ('Three ideas make this work:') (precision ~95%)",
+      "pattern": "^(?:There are |Ask |Use |Watch for |Keep |Make )?(?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even) [\\w' ,-]{1,60}:$|(?:^|\\. )(?:There are )?(?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix) (?:core )?(?:ideas|things|parts|habits|rules|checks|jobs|kinds|ways)\\b[^.:]{0,40}:|\\b(?:has|does) (?:two|three|four|five|six) (?:parts|jobs)\\.|\\b(?:Two|Three|Four|Five) [a-z]+ (?:do the work|get it out|suggest)\\b|\\bThat is the whole \\w+\\.|\\bThe rest of this (?:page|section)\\b|\\bThat (?:difference )?is the lesson\\b|\\bis the point\\.",
+      "flags": "",
+      "severity": "warn",
+      "examples": {
+        "bad": "Four parts make the review worth having:",
+        "good": "A useful review has these parts:"
+      },
+      "addedFrom": "review round 02 candidate (v11)"
+    },
+    {
+      "id": "explainer-heading",
+      "category": "Formatting Tells",
+      "description": "Template heading such as 'Why it matters' or 'The short version' (precision ~100%)",
+      "pattern": "^#{2,4}\\s+(?:Why (?:it|this|that|they) matters?|The short version|What (?:this|it|that) means|Key takeaways?|In short|The bottom line|The big picture)\\b",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "## Why it matters",
+        "good": "## A hook runs whether or not the model listens"
+      },
+      "addedFrom": "review round 02 candidate (v13)"
+    },
+    {
+      "id": "real-as-authentic",
+      "category": "Tone & Patronising",
+      "description": "'real' as an authenticity marker; say recorded, live or production (precision ~75%)",
+      "pattern": "(?<![-/])\\breal\\b(?![-/]| (?:data|clock|customer)\\b)",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "The real constraint can sit in the last sentence.",
+        "good": "The limit the user cares about is often in the last sentence."
+      },
+      "addedFrom": "review round 02 candidate (v14)"
+    },
+    {
+      "id": "personified-object",
+      "category": "Tone & Patronising",
+      "description": "Personified object ('earns its place', 'the check catches') (precision ~80%)",
+      "pattern": "\\b(?:earn(?:s|ed)? (?:its|their|the|your) (?:place|keep|upkeep|way)|(?:the|a|an|this|that|each|every|one|your) (?:check|checks|hook|gate|test|tests|rule|rules|log|script|page|reply|ledger|brief|note|step|loop|tool|prompt|spec|fixture|default|report|number|figure|example|tile|card|chat|file|light)\\b(?: (?!you\\b|we\\b|they\\b)[a-z]+){0,2} (?:earns?|catch(?:es)?|wins?|hides?|knows?|wants?|remembers?|forgets?|guards?|protects?|buys?|lives|owns|stays|drifts?))\\b",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "A tool earns its place when the whole job costs less attention than it did before.",
+        "good": "Keep a tool if the whole job now takes less of your attention than before."
+      },
+      "addedFrom": "review round 02 candidate (v14)"
+    },
+    {
+      "id": "the-shape-of",
+      "category": "AI Vocabulary",
+      "description": "Stock abstraction 'the shape of' (precision ~80%)",
+      "pattern": "\\bthe shape of\\b",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "This is the shape of a plan worth approving.",
+        "good": "Approve a plan like this one."
+      },
+      "addedFrom": "review round 02 candidate (v14)"
+    },
+    {
+      "id": "quietly-any",
+      "category": "Magic Adverbs",
+      "description": "Magic adverb 'quietly' in any use (precision ~70%)",
+      "pattern": "\\bquietly\\b",
+      "flags": "i",
+      "severity": "warn",
+      "examples": {
+        "bad": "A shared repository ships a settings file that quietly widens permissions.",
+        "good": "A shared repository ships a settings file that widens permissions without a prompt."
+      },
+      "addedFrom": "review round 02 candidate (quietly)"
     }
   ]
 }

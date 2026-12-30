@@ -99,3 +99,16 @@ export const formatReport = (findings, { pages, rules }) => {
   const tail = warnings.length ? ` ${warnings.length} warning(s).` : '';
   return { code: 0, out: [`Anti-Slop Audit: ${pages} markdown pages checked across ${rules} trope rules. 0 slop findings.${tail}`], err };
 };
+
+// One line per rule: blocking rules in file order, then warnings by hits, most first.
+export const formatSummary = (findings, rules) => {
+  const rows = rules.map(({ id, severity }) => {
+    const hits = findings.filter((finding) => finding.id === id);
+    return { id, severity, hits: hits.length, pages: new Set(hits.map((hit) => hit.file)).size };
+  });
+  const warnings = rows.filter((row) => row.severity === 'warn').sort((a, b) => b.hits - a.hits || a.id.localeCompare(b.id));
+  const sorted = [...rows.filter((row) => row.severity !== 'warn'), ...warnings];
+  const width = Math.max('id'.length, ...sorted.map((row) => row.id.length));
+  const line = (id, severity, hits, pages) => `${id.padEnd(width)}  ${severity.padEnd(8)}  ${String(hits).padStart(4)}  ${String(pages).padStart(5)}`;
+  return [line('id', 'severity', 'hits', 'pages'), ...sorted.map((row) => line(row.id, row.severity, row.hits, row.pages))];
+};
