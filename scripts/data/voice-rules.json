@@ -1,0 +1,315 @@
+{
+  "rules": [
+    {
+      "id": "not-x-but-y",
+      "category": "Negative Parallelism",
+      "description": "Negative parallelism ('It is not X, it is Y')",
+      "pattern": "\\b(it's|it is) not [^.,;]+(,| --| -) it('s| is)\\b",
+      "flags": "i",
+      "severity": "block",
+      "examples": {
+        "bad": "It's not a tool, it's a teammate.",
+        "good": "The assistant is a tool. Give it a clear task."
+      },
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "not-because-but",
+      "category": "Negative Parallelism",
+      "description": "Causal negative parallelism ('not because X, but because Y')",
+      "pattern": "\\bnot because [^.,;]+, but because\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "not-x-just-z",
+      "category": "Negative Parallelism",
+      "description": "Dramatic countdown negation ('Not X. Not Y. Just Z.')",
+      "pattern": "\\bnot [^.,;]+\\.\\s*not [^.,;]+\\.\\s*(just|only)\\s+[^.,;]+\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "cross-sentence-reframe",
+      "category": "Negative Parallelism",
+      "description": "Cross-sentence reframe negation",
+      "pattern": "\\b(the question|the problem|the challenge|the secret) isn't [^.,;]+\\.\\s*(it's|it is|the \\w+ is)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "negated-solution",
+      "category": "Negative Parallelism",
+      "description": "Negated solution reframe ('The solution is not X. It is Y')",
+      "pattern": "\\b(the solution|the answer) is not [^.,;]+(\\.|\\:)\\s*(the \\w+ is|it is|it comes from)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "delve",
+      "category": "AI Vocabulary",
+      "description": "AI tell word 'delve'",
+      "pattern": "\\bdelv(e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "leverage",
+      "category": "AI Vocabulary",
+      "description": "Corporate buzzword 'leverage'",
+      "pattern": "\\bleverag(e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "utilize",
+      "category": "AI Vocabulary",
+      "description": "Pompous vocabulary 'utilize'",
+      "pattern": "\\butiliz(e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "robust",
+      "category": "AI Vocabulary",
+      "description": "Vague adjective 'robust'",
+      "pattern": "\\brobust\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "streamline",
+      "category": "AI Vocabulary",
+      "description": "Corporate verb 'streamline'",
+      "pattern": "\\bstreamlin(e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "tapestry",
+      "category": "AI Vocabulary",
+      "description": "Grandiose noun 'tapestry'",
+      "pattern": "\\btapestr(y|ies)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "landscape",
+      "category": "AI Vocabulary",
+      "description": "Grandiose domain metaphor 'landscape'",
+      "pattern": "\\b(modern|evolving|complex|ai|tech|threat|corporate|software)\\s+landscape\\b",
+      "flags": "i",
+      "severity": "block",
+      "examples": {
+        "bad": "Agents are changing the software landscape.",
+        "good": "Print the page in landscape."
+      },
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "supercharge",
+      "category": "AI Vocabulary",
+      "description": "Hype buzzword 'supercharge'",
+      "pattern": "\\bsupercharg(e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "game-changer",
+      "category": "AI Vocabulary",
+      "description": "Hype buzzword 'game-changer'",
+      "pattern": "\\bgame[- ]changer\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "paradigm-shift",
+      "category": "AI Vocabulary",
+      "description": "Hype buzzword 'paradigm shift'",
+      "pattern": "\\bparadigm[- ]shift\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "revolutionize",
+      "category": "AI Vocabulary",
+      "description": "Hype verb 'revolutionize'",
+      "pattern": "\\brevolutioni[sz](e|es|ed|ing)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "seamlessly",
+      "category": "AI Vocabulary",
+      "description": "Tech marketing cliché 'seamless(ly)'",
+      "pattern": "\\bseamless(ly)?\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "transformative",
+      "category": "AI Vocabulary",
+      "description": "Vague inflation 'transformative'",
+      "pattern": "\\b(deeply\\s+)?transformativ(e|ely)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "quietly-magic",
+      "category": "Magic Adverbs",
+      "description": "Magic adverb 'quietly' inflating mundane tasks",
+      "pattern": "\\bquietly\\s+(orchestrat|transform|power|revolut|chang|manag|suffocat|driv|redefin)",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "fundamentally",
+      "category": "Magic Adverbs",
+      "description": "Stakes inflation with 'fundamentally'",
+      "pattern": "\\bfundamentally\\s+(transform|reshap|chang|alter|different|flawed)",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "remarkably",
+      "category": "Magic Adverbs",
+      "description": "Synthetic praise adverb 'remarkably'",
+      "pattern": "\\bremarkably\\s+(well|simple|effective|fast|easy|capable)",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "think-of-it-as",
+      "category": "Tone & Patronising",
+      "description": "Patronising analogy 'Think of it as...'",
+      "pattern": "\\bthink of it (as|like)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "pedagogical-breakdown",
+      "category": "Tone & Patronising",
+      "description": "Pedagogical voice 'Let's break this down / unpack'",
+      "pattern": "\\blet's (break this down|unpack|dive in|explore this)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "false-suspense",
+      "category": "Tone & Patronising",
+      "description": "False suspense transition 'Here's the kicker / thing'",
+      "pattern": "\\bhere's (the kicker|the thing|where it gets interesting|what most people miss|the deal)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "rhetorical-q-and-a",
+      "category": "Tone & Patronising",
+      "description": "Self-posed rhetorical question immediately answered",
+      "pattern": "\\b(the result\\?|the worst part\\?|the scary part\\?|the catch\\?|why\\?)\\s+[A-Z]",
+      "flags": "",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "the-truth-is-simple",
+      "category": "Tone & Patronising",
+      "description": "Asserting simplicity instead of demonstrating it",
+      "pattern": "\\b(the truth is simple|the reality is simple|history is unambiguous)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "serves-as",
+      "category": "Pompous Construction",
+      "description": "Pompous copula dodge 'serves as / stands as'",
+      "pattern": "\\b(serves as|stands as|marks a pivotal)\\b",
+      "flags": "i",
+      "severity": "block",
+      "allow": { "files": ["src/content/docs/**/*glossary*"] },
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "superficial-participle",
+      "category": "Pompous Construction",
+      "description": "Superficial participle tack-on",
+      "pattern": ",\\s+(highlighting|underscoring|accentuating)\\s+the\\s+(importance|need|critical|enduring)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "false-range",
+      "category": "Pompous Construction",
+      "description": "False unscaled range ('from X to Y to Z')",
+      "pattern": "\\bfrom (?!\\d+ to \\d+)[^.,;\\n]+ to [^.,;\\n]+ to [^.,;\\n]+\\b",
+      "flags": "i",
+      "severity": "block",
+      "allow": { "quotes": ["proving sales to the bank to"] },
+      "examples": {
+        "bad": "The guide covers everything from setup to review to release.",
+        "good": "The score went from 9 to 18 and then to 20 of 20."
+      },
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "worth-noting",
+      "category": "Filler Transitions",
+      "description": "Filler transition 'It is worth noting'",
+      "pattern": "\\b(it's worth noting|it is worth noting|it bears mentioning|it is notable that)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "importantly",
+      "category": "Filler Transitions",
+      "description": "Filler transition 'Importantly / Interestingly'",
+      "pattern": "^(importantly|interestingly|notably),",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "signposted-conclusion",
+      "category": "Signposted Conclusions",
+      "description": "Signposted conclusion 'In conclusion / To sum up'",
+      "pattern": "\\b(in conclusion,|to sum up,|in summary,)\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    },
+    {
+      "id": "despite-challenges",
+      "category": "Formulaic Acknowledgment",
+      "description": "Formulaic dismissal 'Despite its challenges...'",
+      "pattern": "\\bdespite (its|these|their) challenges\\b",
+      "flags": "i",
+      "severity": "block",
+      "addedFrom": "original audit-slop list"
+    }
+  ]
+}
