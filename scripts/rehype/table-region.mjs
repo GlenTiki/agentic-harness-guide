@@ -2,11 +2,11 @@ import { defineHastPlugin } from 'satteri';
 
 const MAX_NAME = 60;
 
-const firstDescendant = (node, tagName) => {
+const firstDescendant = (node, tagName, accept = () => true) => {
   for (const child of node.children ?? []) {
     if (child.type !== 'element') continue;
-    if (child.tagName === tagName) return child;
-    const found = firstDescendant(child, tagName);
+    if (child.tagName === tagName && accept(child)) return child;
+    const found = firstDescendant(child, tagName, accept);
     if (found) return found;
   }
   return null;
@@ -34,7 +34,8 @@ export const tableRegionPlugin = () => {
       {
         filter: ['table'],
         visit(node, ctx) {
-          const labelSource = firstDescendant(node, 'caption') ?? firstDescendant(node, 'th');
+          const hasText = (child) => ctx.textContent(child).trim() !== '';
+          const labelSource = firstDescendant(node, 'caption', hasText) ?? firstDescendant(node, 'th', hasText);
           const name = labelSource ? shorten(ctx.textContent(labelSource)) : '';
           const base = name || 'untitled';
           const seen = (used.get(base) ?? 0) + 1;
