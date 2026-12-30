@@ -26,9 +26,7 @@ GitHub Copilot CLI is the worked example on this page. Claude Code is the second
 
 **1. Know the events.** Copilot CLI's hook events include `preToolUse` (before a tool call), `postToolUse` (after a call succeeds) and `agentStop` (when the agent finishes its reply). Others include `postToolUseFailure` (after a call fails), `sessionStart`, `sessionEnd`, `userPromptSubmitted`, `subagentStop` and `errorOccurred`. Start with the first three.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/hooks. Quoted line: "**preToolUse**: Executed before the agent uses any tool (such as `bash`, `edit`, `view`)." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
-
-The two GitHub pages disagree about `postToolUse`. The hooks reference says "After each tool completes successfully." and lists `postToolUseFailure` for failures. The hooks overview says "Executed after a tool completes execution (whether successful or failed)." This page follows the reference. Test a failing call before you rely on either.
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/customizations/hooks. Quoted line: "**preToolUse**: Executed before the agent uses any tool (such as `bash`, `edit`, `view`)." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The same page says: "**postToolUse**: Executed after a tool runs successfully." The hooks reference, https://docs.github.com/en/copilot/reference/hooks-reference, fetched on the same date, agrees: "After each tool completes successfully."</p>
 
 Claude Code documents more than thirty hook events. Its names for the first three are `PreToolUse`, `PostToolUse` (after a call succeeds) and `Stop`.
 

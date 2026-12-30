@@ -46,9 +46,9 @@ exit 1
 
 <p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli. Quoted line: "`/usage`: Lets you view your session statistics". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
 
-**11. Cap unattended continuation.** An agent mode that continues without a new prompt is a loop, so give it a count. GitHub Copilot CLI behaviour: `--max-autopilot-continues` caps the continuation messages in autopilot mode. See [Human-in-the-loop](../human-in-the-loop/) for what autopilot removes.
+**11. Cap unattended continuation.** An agent mode that continues without a new prompt is a loop, so give it a limit. GitHub Copilot CLI behaviour: `--max-autopilot-continues` caps automatic continuations (default 5), but only outside an active autopilot objective. An objective set with `/autopilot` or `/goal` takes an AI credit cap instead, for example `/goal Refactor the auth module --max-ai-credits 5`. Autopilot pauses when it reaches the cap. See [Human-in-the-loop](../human-in-the-loop/) for what autopilot removes.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode. Quoted line: "Use `--max-autopilot-continues=COUNT` to cap automatic continuation messages." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode. Quoted line: "Use `--max-autopilot-continues=COUNT` to cap automatic continuations outside an active Autopilot objective." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The default and the objective cap are from https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference, fetched on the same date: "(default: 5)" and "You can cap AI-credit spend for the objective by using `--max-ai-credits N`".</p>
 
 ## Failure modes it reduces
 
