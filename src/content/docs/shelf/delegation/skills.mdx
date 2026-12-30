@@ -19,7 +19,7 @@ Instruction files load every session, so everything in them costs context all th
 
 **1. One directory per skill.** A skill is a directory with a `SKILL.md` file. The file has YAML frontmatter and markdown instructions. GitHub Copilot CLI behaviour: project skills go in `.github/skills/<name>/`, `.claude/skills/<name>/` or `.agents/skills/<name>/`. Personal skills go in `~/.copilot/skills/<name>/` or `~/.agents/skills/<name>/`. The frontmatter needs `name` and `description`.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "For **project skills**, specific to a single repository, create a `.github/skills`, `.claude/skills`, or `.agents/skills` directory in your repository." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "For **project skills**, specific to a single repository, create a `.github/skills`, `.claude/skills`, or `.agents/skills` directory in your repository." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: it reads `.claude/skills/<name>/` for a project and `~/.claude/skills/<name>/` for all your projects.
 
@@ -39,11 +39,11 @@ The `--merges` flag lists only merge commits. A squash merge or a rebase merge m
 
 **2. Write the description as the trigger.** The harness uses it to decide when to load the skill. Say what the skill does and when to use it. Put the main use first. GitHub Copilot CLI asks for "A description of what the skill does, and when Copilot should use it."
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "**description** (required): A description of what the skill does, and when Copilot should use it." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "**description** (required): A description of what the skill does, and when Copilot should use it." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-Claude Code differs in one limit: it cuts the description and the optional `when_to_use` text at 1,536 characters in the listing, so the words at the end are the first lost.
+Claude Code differs in one limit: it cuts the description and the optional `when_to_use` text at 1,536 characters in the listing, so the words at the end are the first lost. The `skillListingMaxDescChars` setting changes that cap.
 
-<p class="verified">Docs page fetched on 2026-11-18: https://code.claude.com/docs/en/skills.md. Quoted line: "Put the key use case first: the combined `description` and `when_to_use` text is truncated at 1,536 characters in the skill listing to reduce context usage." Claude Code on that date: 2.1.326. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/skills.md. Quoted line: "Put the key use case first: the combined `description` and `when_to_use` text is truncated at 1,536 characters in the skill listing to reduce context usage." Claude Code on that date: 2.1.333. The docs page states no version of its own. The same page says: "The cap is configurable with `skillListingMaxDescChars`."</p>
 
 **3. Use progressive disclosure.** Keep `SKILL.md` under about 500 lines. Put reference material, examples and scripts in separate files in the skill directory, and link to them from the body. The agent reads them only when it needs them. Scripts run without being loaded into context.
 
@@ -182,8 +182,8 @@ For a worked skill with evals, see [the goal writer](../../../appendix/write-goa
 
 Take the one multi-step task you most often retype. Move it into `.github/skills/<name>/SKILL.md` (GitHub Copilot CLI) or `.claude/skills/<name>/SKILL.md` (Claude Code) with a trigger-style description, then test it in a fresh session.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills. Quoted line: "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/customizations/agent-skills. Quoted line: "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/skills. Quoted line: "Skills extend what Claude can do. Create a `SKILL.md` file with instructions, and Claude adds it to its toolkit." Claude Code on that date: 2.1.316. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/skills. Quoted line: "Skills extend what Claude can do. Create a `SKILL.md` file with instructions, and Claude adds it to its toolkit." Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
 **Next:** [MCP server security](../mcp-servers/)

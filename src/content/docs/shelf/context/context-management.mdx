@@ -38,7 +38,7 @@ Use second-resolution UTC timestamps. They sort, compare and survive time zones.
 
 <p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview. Quoted line: "GitHub Copilot CLI automatically starts compressing your history in the background when your conversation approaches 80% of the token limit." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The same page says: "If usage reaches approximately 95% before background compaction has finished, the CLI waits for it to complete before continuing."</p>
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Context compaction is about to begin (manual or automatic)." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Context compaction is about to begin (manual or automatic)." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: a `PreCompact` hook runs before compaction and can block it, for example while the ledger file has not changed this session. It cannot give the agent a turn to write state, and blocking an automatic compaction at the context limit fails the current request. A `PostCompact` hook receives the summary, so it can run the audit below on it, but it cannot change the result. A `SessionStart` hook that matches `compact` adds its output to the compacted context, so it can put the ledger back in front of the agent.
 
@@ -269,6 +269,6 @@ Compare the ledger alone with the ledger plus this check. Record reconstruction 
 
 Create `ledger.json` with the four keys above. Add one line to your instruction file: "Update the ledger after each decision and before ending a phase."
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/hooks. Quoted line: "PostCompact hooks have no decision control. They can't affect the compaction result but can perform follow-up tasks." Claude Code on that date: 2.1.316. The docs page states no version of its own. The same page lists `compact` as a `SessionStart` matcher: "Auto or manual compaction".</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/hooks. Quoted line: "PostCompact hooks have no decision control." Claude Code on that date: 2.1.333. The docs page states no version of its own. The same page lists `compact` as a `SessionStart` matcher: "Auto or manual compaction".</p>
 
 **Next:** [Agent memory across sessions](../memory/)

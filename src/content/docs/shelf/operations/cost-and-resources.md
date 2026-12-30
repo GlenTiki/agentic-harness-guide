@@ -44,7 +44,7 @@ exit 1
 
 **10. Alert on the trend.** Record cost per session (see [Observability](../observability/)) and review the totals weekly. Set a hard spending limit at the provider if one is available. GitHub Copilot CLI behaviour: `/usage` shows the session's AI credits, duration, lines edited and token use per model. Copy it to your record before you close the session.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli. Quoted line: "`/usage`: Lets you view your session statistics". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview. Quoted line: "`/usage`: Lets you view your session statistics". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 **11. Cap unattended continuation.** An agent mode that continues without a new prompt is a loop, so give it a limit. GitHub Copilot CLI behaviour: `--max-autopilot-continues` caps automatic continuations (default 5), but only outside an active autopilot objective. An objective set with `/autopilot` or `/goal` takes an AI credit cap instead, for example `/goal Refactor the auth module --max-ai-credits 5`. Autopilot pauses when it reaches the cap. See [Human-in-the-loop](../human-in-the-loop/) for what autopilot removes.
 

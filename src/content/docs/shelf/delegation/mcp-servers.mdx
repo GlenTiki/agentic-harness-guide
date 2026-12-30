@@ -19,7 +19,7 @@ An MCP server (a connector, as [level 3](../../../journey/03-give-it-hands/) cal
 
 **1. Choose the scope on purpose.** A server can apply to you alone or to everyone who clones the repository. Share a server through the repository only after the team has reviewed it. GitHub Copilot CLI behaviour: the GitHub MCP server is already configured. `copilot mcp add` writes to your user configuration, `~/.copilot/mcp-config.json`. A project shares a server through `.github/mcp.json`, which you commit, or `.mcp.json`. The `--tools` option limits which tools of the server are on.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers. Quoted line: "You can add MCP servers from the terminal using the `copilot mcp add` subcommand, without entering interactive mode. The server is added to the user configuration at `~/.copilot/mcp-config.json`." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own. The same page lists `.mcp.json` and `.github/mcp.json` as project-level locations and documents `--tools`. The use page, https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli, fetched on the same date, says: "Copilot CLI comes with the GitHub MCP server already configured."</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers. Quoted line: "You can add MCP servers from the terminal using the `copilot mcp add` subcommand, without entering interactive mode. The server is added to the user configuration at `~/.copilot/mcp-config.json`." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own. The same page lists `.mcp.json` and `.github/mcp.json` as project-level locations and documents `--tools`. The use page, https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview, fetched on the same date, says: "Copilot CLI comes with the GitHub MCP server already configured."</p>
 
 Example, do not run:
 
@@ -39,7 +39,7 @@ claude mcp list
 
 **2. Know when project servers load.** A committed server file is code from whoever wrote the last commit. Check when your agent loads it. GitHub Copilot CLI behaviour: project-level servers load only after you confirm folder trust on first launch, and they are skipped in a folder you do not trust. In prompt mode (`copilot -p`) they load without a prompt when the folder is already trusted. To keep one configured server out, run `/mcp disable SERVER-NAME` in a session.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers. Quoted line: "Project-level MCP servers are loaded only after you confirm folder trust on first launch. They are skipped in untrusted directories." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers. Quoted line: "Project-level MCP servers are loaded only after you confirm folder trust on first launch. They are skipped in untrusted directories." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: interactive Claude Code asks you to approve project-scoped servers before use. Its MCP documentation says: "In `claude -p` runs, Agent SDK sessions, and cloud sessions outside a project's threads, Claude Code can't show that prompt: it loads project-scoped servers without asking." To keep a server out anyway, add it to `disabledMcpjsonServers`, or start the session with `--strict-mcp-config` so that only the servers you pass with `--mcp-config` load (Claude Code v2.1.246 or later skips the prompt for the servers that strict session does not load).
 
@@ -51,7 +51,7 @@ Example, do not run:
 copilot --allow-tool='docs-search(search)'
 ```
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli. Quoted line: "Tools from the server are specified in parentheses, using the tool name that is registered with the MCP server." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli. Quoted line: "Tools from the server are specified in parentheses, using the tool name that is registered with the MCP server." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: MCP tools are named `mcp__<server>__<tool>`. Write permission rules, skill `allowed-tools` and sub-agent `tools` lists with those names:
 
@@ -209,6 +209,6 @@ The costs differ. A connector's definitions occupy context in every session, as 
 
 List your configured servers. Remove any you have not used this month. For each one that stays, write down the credential scope and the pinned version in the repository.
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/mcp. Quoted line: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." Claude Code on that date: 2.1.316. The docs page states no version of its own. The sandboxing page, https://code.claude.com/docs/en/sandboxing, fetched on the same date, lists local MCP servers among the processes that "run with your full access".</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/mcp. Quoted line: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." Claude Code on that date: 2.1.333. The docs page states no version of its own. The sandboxing page, https://code.claude.com/docs/en/sandboxing, fetched on the same date, says local MCP servers run outside the sandbox, "with the same access you have".</p>
 
 **Next:** [Spec-driven development](../../quality/spec-driven-development/)

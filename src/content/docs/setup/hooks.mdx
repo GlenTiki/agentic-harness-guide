@@ -22,9 +22,9 @@ The [exit-code contract, `onFailure` and what exit 2 does on each event](../../s
 
 Agents differ in the details, so check yours. In GitHub Copilot CLI, you put repository hooks in `.github/hooks/*.json`, and a `preToolUse` hook can approve or deny a tool call. Any non-zero exit from a `preToolUse` command hook denies the call. A hook that times out lets the call through. On most other Copilot events, exit 2 is only a warning.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/hooks. Quoted line: "For Copilot CLI and Copilot cloud agent, you can define repository hooks in `.github/hooks/*.json`." The same page says `preToolUse` "can approve or deny tool executions." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/customizations/hooks. Quoted line: "For Copilot CLI and Copilot cloud agent, you can define repository hooks in `.github/hooks/*.json`." The same page says `preToolUse` "can approve or deny tool executions." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Exception: `preToolUse` is fail-closed". The same page says "Timeouts are fail-open for every event, including `preToolUse` and admin-deployed policy hooks" and that exit 2 is "Treated as a warning by default". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Exception: `preToolUse` is fail-closed". The same page says "Timeouts are fail-open for every event, including `preToolUse` and admin-deployed policy hooks" and that exit 2 is "Treated as a warning by default". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 ## Why exit 1 is a trap
 
@@ -137,14 +137,14 @@ My fix is one adapter that sorts hooks into two kinds. An *advisory* hook that e
 
 These points come from the Claude Code docs, because my setup uses Claude Code. GitHub Copilot CLI is similar on the first and third points: the hook input names the subagent, and a custom agent can carry its own hooks in its definition.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Hooks that fire inside a subagent include extra fields in their input." The same page says "Declare a `hooks` event map in a custom agent's frontmatter to run command or HTTP hooks only while that agent is selected." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Hooks that fire inside a subagent include extra fields in their input." The same page says "Declare a `hooks` event map in a custom agent's frontmatter to run command or HTTP hooks only while that agent is selected." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 - Hooks from settings files, managed policy and plugins run for tool calls made by [subagents](../../glossary/#sub-agent). The hook input says which subagent made the call.
 - Subagent start and stop are events too. The matcher is the agent type name.
 - A custom subagent can carry its own hooks in its definition. They run only while that subagent is active.
 - Custom subagents load the project instruction files. The built-in Explore and Plan agents do not. A custom subagent can opt out with the `omitClaudeMd` field in its definition.
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/sub-agents. Quoted line: "Hooks from settings files, managed policy settings, and plugins all apply inside subagents". Claude Code on that date: 2.1.316. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/sub-agents. Quoted line: "Hooks on tool events from settings files, managed policy settings, and plugins all apply inside subagents". Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
 **What my own launcher does not inherit.** My setup has a command that starts a helper from a role file. That helper gets the role file and an optional skill. It gets no hooks and no project instructions. If you use such a launcher, put the shared rules into the brief yourself. [Chapter 7](../../case-study/ch07-orchestrator/) builds a check for this.
 
@@ -196,13 +196,13 @@ Only an exit-code block travels between agents. A JSON deny decision has a shape
 
 GitHub Copilot CLI can make the adapter smaller. If you register a hook with the Claude Code event name `PreToolUse`, Copilot sends the input in a Claude-like shape, with Claude tool names such as `Bash`. The starter kit's destructive git guard runs on Copilot unchanged for this reason (see [Set up your environment](../set-up-your-environment/)). Copilot also reads hooks from `.claude/settings.json`, so a repository with both agents can run one registration in both. Test that before you rely on it.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Payloads for PascalCase `PreToolUse` report `tool_name` as the Claude tool name (for example, `Bash`, not `bash`)." For `agentStop`, the same page says a `decision` of `block` "forces another agent turn using `reason` as the prompt." It also says "Cross-tool `.claude/settings.json` and `.claude/settings.local.json` files in the repository are also read." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Payloads for PascalCase `PreToolUse` report `tool_name` as the Claude tool name (for example, `Bash`, not `bash`)." For `agentStop`, the same page says a `decision` of `block` "forces another agent turn using `reason` as the prompt." It also says "Cross-tool `.claude/settings.json` and `.claude/settings.local.json` files in the repository are also read." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 In my setup today, Codex CLI wires only the session-start hooks. The blocking guardrails protect Claude Code sessions only. A Codex session runs with no guardrail until the repair lands.
 
 Codex CLI behaviour: hooks are on by default. A hook can block a pre-tool call with exit code 2 and a reason on stderr. Codex skips a new or changed non-managed hook until you review and trust it, so the repair needs that review step for each hook.
 
-<p class="verified">Docs page fetched on 2026-11-18: https://learn.chatgpt.com/docs/hooks (the old developers.openai.com/codex/hooks address redirects there). Quoted line: "Hooks are enabled by default." The same page says: "You can also use exit code 2 and write the blocking reason to stderr." and "Non-managed hooks must be reviewed and trusted before they run." Codex CLI on that date: 0.169.0-alpha.11.1. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://learn.chatgpt.com/docs/hooks (the old developers.openai.com/codex/hooks address redirects there). Quoted line: "Hooks are enabled by default." The same page says: "You can also use exit code 2 and write the blocking reason to stderr." and "Non-managed hooks must be reviewed and trusted before they run." Codex CLI on that date: 0.173.0. The docs page states no version of its own.</p>
 
 ## End-to-end flow
 

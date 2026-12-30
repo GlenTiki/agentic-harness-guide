@@ -66,12 +66,12 @@ Skipping to stage 5 gives you parallel agents with no tests, no review and no lo
 
 Do stage 1 today. It takes minutes and it is the stage that limits damage from every later mistake.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli. Quoted line: "This option takes precedence over the `--allow-all-tools` and `--allow-tool` options." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli. Quoted line: "This option takes precedence over the `--allow-all-tools` and `--allow-tool` options." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes. Quoted lines: "**Filesystem**: Grant read-only or read/write access to specific paths, or deny paths." and "Instead, the built-in tools are coded to check the sandbox policy themselves and honor your configured settings on a best-effort basis." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes. Quoted lines: "**Filesystem**: Grant read-only or read/write access to specific paths, or deny paths." and "Instead, the built-in tools check the sandbox policy themselves and follow your configured settings on a best-effort basis." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/permissions. Quoted line: "`dontAsk` | Auto-denies every call that would otherwise prompt". Claude Code on that date: 2.1.316. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/permissions. Quoted line: "`dontAsk` | Auto-denies every call that would otherwise prompt". Claude Code on that date: 2.1.333. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/permission-modes. Quoted line: "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions." Claude Code on that date: 2.1.316.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/permission-modes. Quoted line: "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions." Claude Code on that date: 2.1.333.</p>
 
 **Next:** [Distributed-systems primitives](../distributed-systems-primitives/)

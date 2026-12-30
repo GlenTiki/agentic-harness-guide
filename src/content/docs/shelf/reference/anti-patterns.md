@@ -52,7 +52,7 @@ fi
 
 The rule differs by agent, so read your harness's exit code table. GitHub Copilot CLI behaviour: a command `preToolUse` hook is fail-closed. Exit 2, a crash or any other non-zero exit denies the call. A timeout is fail-open: the call goes ahead after a warning. An HTTP `preToolUse` hook is fail-open on any error.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/hooks-configuration. Quoted line: "Timeouts are always fail-open, including for `preToolUse` and admin-deployed policy hooks". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/hooks-reference. Quoted line: "Timeouts are always fail-open, including for `preToolUse` and admin-deployed policy hooks". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 Claude Code differs: exit code 1 is a non-blocking error by default, so the tool call goes ahead. A pre-tool hook blocks when it exits 2 or exits 0 with `"permissionDecision": "deny"`, and from v2.1.295 `"onFailure": "block"` makes a crash, a timeout, a script that does not start or any other exit code block too. Without one of these, a security hook that exits 1 only logs.
 
@@ -89,10 +89,10 @@ A green run proves little when the same agent changed both the code and its asse
 
 Find the three rows that match your current setup. Fix those first.
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/hooks. Quoted line: "Non-blocking error: your hook exits with any other code, or fails in some other way, such as not starting or printing invalid JSON. The action goes ahead, except for hooks whose failure blocks the action". Claude Code on that date: 2.1.316. The docs page states no version of its own. The same page gives a feature floor for `onFailure`: "Requires Claude Code v2.1.295 or later."</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/hooks. Quoted line: "Non-blocking error: your hook exits with any other code, or fails in some other way, such as failing to start or printing invalid JSON. The action proceeds unless the hook is one whose failure blocks the action". Claude Code on that date: 2.1.333. The docs page states no version of its own. The same page gives a feature floor for `onFailure`: "Requires Claude Code v2.1.295 or later."</p>
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "By default, branches off the current checkout (`HEAD`)". GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference. Quoted line: "By default, branches off the current checkout (`HEAD`)". GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
-<p class="verified">Docs page fetched on 2026-11-02: https://code.claude.com/docs/en/worktrees. Quoted line: "Subagent worktrees use the same base branch as `--worktree`, so they branch from your repository's default branch unless `worktree.baseRef` is set to `"head"`." Claude Code on that date: 2.1.316.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://code.claude.com/docs/en/worktrees. Quoted line: "Subagent worktrees use the same base branch as `--worktree`, so they branch from your repository's default branch unless `worktree.baseRef` is set to `"head"`." Claude Code on that date: 2.1.333.</p>
 
 **Next:** [Workflows](../../../workflows/)
