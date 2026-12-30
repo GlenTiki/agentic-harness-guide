@@ -460,6 +460,19 @@ Run `nice -n 10 npm run check` from the repository root before every commit. It 
 | llms | `npm run check:llms` | Every page has a description under 160 characters, is listed once in `llms.txt`, and every link in `llms.txt` resolves. The twin of a page with an Example carries the four required parts and any shows parts present in the source (run after a build) |
 | Em dash | `grep -rnP '\x{2014}' src STYLE.md README.md` | Prints nothing |
 | Forbidden words | `grep -rniwE '<word list from section 14>' src README.md` | Prints nothing. STYLE.md is excluded because it lists the forbidden words |
+| Voice rules | `npm run check:slop` | Reports 0 slop findings. A warning prints but does not fail the check |
+
+The voice rules live in `scripts/data/voice-rules.json`. Add or change a rule there, not in the script. The check tests each rule against every line of a page, except fenced code. A rule has these keys:
+
+- `id`, `category` and `description` name the rule. `addedFrom` records where it came from, for example "review round 02".
+- `pattern` and `flags` hold a JavaScript regular expression.
+- `severity` is `block` or `warn`. A `block` finding fails the check. A `warn` finding prints but does not fail it.
+- `scope` lists the pages to read, as globs from the repository root. Without a scope, the rule reads every docs page.
+- `allow` lists `files` (globs) and `quotes` (exact text) that are known good uses. A line that contains an allowed quote passes.
+- `limit` with `perPage: n` allows n matches on a page. The rule reports only when a page has more.
+- `examples` holds a `bad` text that must match and a `good` text that must not. `scripts/voice-rules.test.mjs` tests them.
+
+The check stops at once on a bad pattern, an unknown severity, a duplicate `id` or an unknown key.
 
 Before every push run `HARNESS_BANNED_WORDS=word1,word2 python3 -I examples/wrong-behaviour/sweep.py`. It fails on an email-shaped string or on any word in the list. Keep the list out of the repository.
 
