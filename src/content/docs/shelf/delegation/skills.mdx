@@ -47,9 +47,9 @@ Claude Code differs in one limit: it cuts the description and the optional `when
 
 **3. Use progressive disclosure.** Keep `SKILL.md` under about 500 lines. Put reference material, examples and scripts in separate files in the skill directory, and link to them from the body. The agent reads them only when it needs them. Scripts run without being loaded into context.
 
-**4. Control who can invoke it.** A frontmatter flag stops the model from loading a skill on its own, which suits anything with side effects, such as a deploy. Another flag hides a skill from the menu while leaving it available to the model. An `allowed-tools` field pre-approves tools, and it does not restrict other tools. In GitHub Copilot CLI, a tool that is not in `allowed-tools` still asks for permission.
+**4. Control who can invoke it.** A frontmatter flag stops the model from loading a skill on its own, which suits anything with side effects, such as a deploy. Another flag hides a skill from the menu while leaving it available to the model. An `allowed-tools` field pre-approves tools, and it does not restrict other tools. In GitHub Copilot CLI, leaving a tool out of `allowed-tools` does not guarantee a prompt. Existing permission settings or approvals can still allow the tool without one.
 
-<p class="verified">Docs page fetched on 2026-11-23: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "If a tool is not listed in the `allowed-tools` field, Copilot will prompt you for permission before using it." GitHub Copilot CLI on that date: 1.0.110. The docs page states no version of its own.</p>
+<p class="verified">Docs page fetched on 2026-12-30: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills. Quoted line: "In Copilot CLI, omitting a tool from `allowed-tools` does not guarantee a permission prompt." GitHub Copilot CLI on that date: 1.0.118. The docs page states no version of its own.</p>
 
 **5. A skill beats a prompt when** the procedure repeats, has a stable trigger, includes scripts or templates, or must be shared across a team. A prompt beats a skill when the task is novel or the steps change each time.
 
