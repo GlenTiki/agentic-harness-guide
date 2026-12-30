@@ -474,6 +474,8 @@ The voice rules live in `scripts/data/voice-rules.json`. Add or change a rule th
 
 The check stops at once on a bad pattern, an unknown severity, a duplicate `id` or an unknown key.
 
+Run `node scripts/audit-slop.mjs --summary` to print one line per rule: its id, severity, hits and pages. Warnings sort by hits. The exit code is the same as for the full report.
+
 Before every push run `HARNESS_BANNED_WORDS=word1,word2 python3 -I examples/wrong-behaviour/sweep.py`. It fails on an email-shaped string or on any word in the list. Keep the list out of the repository.
 
 Run npm with `nice -n 10`. Make atomic commits that each build. Publish through the reviewed repository release process when the owner has authorised publication.

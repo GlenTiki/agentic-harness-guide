@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { auditText, formatReport, loadRules, validateRules } from './lib/voice-rules.mjs';
+import { auditText, formatReport, formatSummary, loadRules, validateRules } from './lib/voice-rules.mjs';
 
 const PAGE = 'src/content/docs/method/page.mdx';
 const NOTE = 'src/content/notes/note.md';
@@ -31,6 +31,34 @@ test('a clean run prints the summary line unchanged', () => {
   assert.deepEqual(formatReport([], { pages: 107, rules: 33 }), {
     code: 0, out: ['Anti-Slop Audit: 107 markdown pages checked across 33 trope rules. 0 slop findings.'], err: [],
   });
+});
+
+test('the summary prints one line per rule, blocks first, then warnings by hits', () => {
+  const rules = [
+    rule(),
+    rule({ id: 'robust', pattern: '\\brobust\\b', severity: 'warn' }),
+    rule({ id: 'quietly', pattern: '\\bquietly\\b', severity: 'warn' }),
+    rule({ id: 'tapestry', pattern: '\\btapestry\\b', severity: 'warn' }),
+  ];
+  const findings = [
+    ...auditText('Quietly robust.\nQuietly.', rules, { file: PAGE }),
+    ...auditText('Quietly.', rules, { file: 'src/content/docs/other.mdx' }),
+  ];
+  assert.deepEqual(formatSummary(findings, rules), [
+    'id        severity  hits  pages',
+    'delve     block        0      0',
+    'quietly   warn         3      2',
+    'robust    warn         1      1',
+    'tapestry  warn         0      0',
+  ]);
+});
+
+test('the summary counts a finding only under its own rule id', () => {
+  const findings = [{ id: 'bold-first-list', file: PAGE, severity: 'block' }];
+  assert.deepEqual(formatSummary(findings, [rule(), { id: 'bold-first-list', severity: 'block' }]).slice(1), [
+    'delve            block        0      0',
+    'bold-first-list  block        1      1',
+  ]);
 });
 
 test('fenced code is skipped and frontmatter is still read', () => {
@@ -96,7 +124,9 @@ const RULES = loadRules();
 for (const voiceRule of RULES.filter((item) => item.examples)) {
   test(`${voiceRule.id}: the bad example matches and the good example does not`, () => {
     const inDocs = { ...voiceRule, scope: undefined };
-    if (voiceRule.examples.bad) assert.equal(auditText(voiceRule.examples.bad, [inDocs], { file: PAGE }).length, 1);
+    const overLimit = (voiceRule.limit?.perPage ?? 0) + 1;
+    const bad = Array(overLimit).fill(voiceRule.examples.bad).join('\n');
+    if (voiceRule.examples.bad) assert.equal(auditText(bad, [inDocs], { file: PAGE }).length, overLimit);
     if (voiceRule.examples.good) assert.deepEqual(auditText(voiceRule.examples.good, [inDocs], { file: PAGE }), []);
   });
 }
