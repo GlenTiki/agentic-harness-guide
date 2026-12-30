@@ -16,7 +16,7 @@ const reviewedDate = LAST_REVIEWED.slice(0, 10);
   <FeedbackButton variant="footer" /> Select text first for a precise note.
 </p>
 <p class="site-colophon">
-  Checks and examples: <a href={`${BASE}/health/`}>guide health</a>, <a href={`${BASE}/showcase/`}>showcase</a>. For machines: <a href={`${BASE}/llms.txt`}>llms.txt</a>, <a href={`${BASE}/llms-full.txt`}>the whole guide as text</a>,
+  Checks and examples: <a href={`${BASE}/health/`}>guide health</a>, <a href={`${BASE}/showcase/`}>showcase</a>. For machines: <a href={`${BASE}/llms.txt`}>llms.txt</a>, <a href={`${BASE}/llms-full.txt`}>the whole guide as text</a>,{' '}
   <a href={`${BASE}/agent-rules.txt`}>agent rules</a>, <a href={`${BASE}/feed.xml`}>Guide changes feed</a>.
 </p>
 <p class="site-colophon">
@@ -102,6 +102,9 @@ const reviewedDate = LAST_REVIEWED.slice(0, 10);
     margin-top: 1rem;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
+  }
+  .site-colophon :global(a) {
+    color: var(--sl-color-text-accent);
   }
   .site-colophon:last-of-type {
     padding-bottom: 4rem;
